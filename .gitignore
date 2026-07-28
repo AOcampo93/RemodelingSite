@@ -1,0 +1,17 @@
+# Documentación interna — no se publica
+uploads/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Icon?
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# Registros y andamiaje de pruebas
+*.log
+__*.html

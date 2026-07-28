@@ -1,0 +1,733 @@
+/* ============================================================================
+   CLEVER REFORM · components.css
+   ----------------------------------------------------------------------------
+   Piezas reutilizables en más de una pantalla: botones, chips, tarjetas de
+   proyecto, formularios, interruptores, comparador antes/después, etc.
+   Lo específico de una sola pantalla vive en pages.css.
+   ========================================================================== */
+
+
+/* ----------------------------------------------------------------------------
+   1. BOTONES
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 15px 28px;
+  font: 700 13px var(--font-sans);
+  letter-spacing: .08em;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--t-fast), color var(--t-fast), opacity var(--t-fast);
+}
+
+/* --- Variantes --- */
+.btn--gold {
+  background: var(--gold-grad);
+  color: var(--gold-ink);
+}
+
+/* Dorado apagado: acción principal aún no disponible. */
+.btn--gold-off {
+  background: var(--surface-4);
+  color: var(--ink-35);
+  cursor: default;
+}
+
+/* Contorno dorado sobre fondo oscuro. */
+.btn--ghost {
+  background: transparent;
+  color: var(--gold-light);
+  border: 1px solid var(--line-gold-2);
+  font-weight: 600;
+}
+
+.btn--ghost:hover { border-color: var(--gold-light); }
+
+/* Contorno neutro sobre fondo claro. */
+.btn--outline {
+  background: transparent;
+  color: var(--ink-80);
+  border: 1px solid var(--line-4);
+  font: 600 12.5px var(--font-sans);
+  letter-spacing: normal;
+  padding: 13px 22px;
+}
+
+.btn--outline:hover { border-color: var(--gold-mid); }
+
+/* Sólido oscuro (CTA secundaria en pantallas claras). */
+.btn--dark {
+  background: var(--ink);
+  color: var(--on-night-alt);
+}
+
+.btn--dark:hover { color: var(--gold-light); }
+
+/* --- Tamaños --- */
+.btn--sm { padding: 11px 20px; font-size: 12px; letter-spacing: .09em; }
+.btn--lg { padding: 16px 28px; }
+.btn--block { display: flex; width: 100%; padding: 18px; font-size: 14px; letter-spacing: .07em; border-radius: 10px; }
+.btn--block-sm { display: flex; width: 100%; padding: 15px; }
+
+/* Enlace de texto discreto (volver, reiniciar, descargar…). */
+.link-quiet {
+  font: 600 12.5px var(--font-sans);
+  color: var(--ink-45);
+  cursor: pointer;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  transition: color var(--t-fast);
+}
+
+.link-quiet:hover { color: var(--ink); }
+
+.link-quiet--center {
+  display: block;
+  text-align: center;
+}
+
+.link-gold {
+  font: 600 12.5px var(--font-sans);
+  color: var(--gold-deep);
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+/* Barra inferior de un paso: «← Voltar» a la izquierda, acción a la derecha. */
+.step-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Pila de acciones a ancho completo (pantallas de resultado). */
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+/* ----------------------------------------------------------------------------
+   2. CHIPS
+   -------------------------------------------------------------------------- */
+
+/* Filtro de catálogo. El estado activo lo aporta la lógica con .chip--on. */
+.chip {
+  padding: 9px 18px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-3);
+  background: var(--surface);
+  color: var(--ink-80);
+  font: 600 12.5px var(--font-sans);
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: border-color var(--t-fast);
+}
+
+.chip:hover { border-color: var(--gold-mid); }
+
+.chip--on {
+  border-color: var(--gold-dark);
+  background: var(--gold-grad);
+  color: var(--gold-ink);
+}
+
+/* Selector de acabado, con muestra de color. */
+.mat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-3);
+  background: var(--surface);
+  color: var(--ink-80);
+  font: 600 12.5px var(--font-sans);
+  cursor: pointer;
+  transition: border-color var(--t-fast);
+}
+
+.mat-chip:hover { border-color: var(--gold-mid); }
+
+.mat-chip--on {
+  border: 1.5px solid var(--gold-dark);
+  background: var(--tint-gold);
+}
+
+/* El color real del acabado llega en línea desde la lógica. */
+.mat-chip__sw {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line-3);
+  background: var(--surface-4);
+}
+
+.mat-chip__sw--sm { width: 14px; height: 14px; }
+
+/* Etiqueta de categoría dentro de una tarjeta. */
+.tag-cat {
+  display: inline-block;
+  font: 700 10px var(--font-sans);
+  letter-spacing: .1em;
+  color: var(--gold-deep);
+  background: var(--tint-gold);
+  border-radius: var(--r-pill);
+  padding: 4px 10px;
+}
+
+.tag-cat--lg { padding: 5px 12px; }
+
+/* Dato detectado en la foto. */
+.info-chip {
+  font: 600 12px var(--font-sans);
+  color: var(--ink-80);
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 8px 14px;
+}
+
+.chip-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+
+/* ----------------------------------------------------------------------------
+   3. MARCADORES DE FOTO
+   ----------------------------------------------------------------------------
+   Sustituyen a las imágenes reales mientras la galería no está cargada.
+   El patrón de rayas se controla con --stub-a / --stub-b.
+   -------------------------------------------------------------------------- */
+.stub {
+  --stub-a: #ece7de;
+  --stub-b: #e3dccf;
+  background: repeating-linear-gradient(45deg, var(--stub-a) 0 12px, var(--stub-b) 12px 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.stub--fine { background: repeating-linear-gradient(45deg, var(--stub-a) 0 8px, var(--stub-b) 8px 16px); }
+.stub--before-dark { --stub-a: #2b2620; --stub-b: #241f1a; }
+.stub--after-dark { --stub-a: #4a3d29; --stub-b: #41351f; }
+.stub--before { --stub-a: #e5e1da; --stub-b: #dcd7cd; }
+.stub--after { --stub-a: #e9dcc2; --stub-b: #e0d0ae; }
+.stub--good { --stub-a: #e7e9e2; --stub-b: #dde1d5; }
+.stub--bad { --stub-a: #eae4e0; --stub-b: #e1d8d2; }
+
+.stub__label {
+  font: 11px var(--font-mono);
+  color: var(--ink-45);
+  background: #fffdfa;
+  border: 1px solid #d8d0c2;
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+
+.stub__label--dark {
+  color: var(--on-night-mute);
+  background: #171310;
+  border-color: #3a332a;
+  padding: 4px 9px;
+}
+
+.stub__label--gold {
+  color: #d4b87e;
+  background: #241c10;
+  border-color: #5c4a2a;
+  padding: 4px 9px;
+}
+
+.stub__label--after {
+  color: #8a6a33;
+  background: #fbf5e8;
+  border-color: #d8c49a;
+}
+
+.stub__label--bare {
+  font: 10px var(--font-mono);
+  color: var(--ink-45);
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+
+/* ----------------------------------------------------------------------------
+   4. TARJETA DE PROYECTO
+   -------------------------------------------------------------------------- */
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--t-fast), transform var(--t-fast);
+}
+
+.tile:hover {
+  border-color: var(--gold-mid);
+  transform: translateY(-2px);
+}
+
+.tile__photo { height: 160px; }
+.tile__photo--tall { height: 170px; }
+.tile__photo--short { height: 130px; }
+
+.tile__body { padding: 16px 18px 18px; }
+.tile__body--sm { padding: 14px 16px 16px; }
+
+.tile__title {
+  font: 600 14.5px/1.35 var(--font-sans);
+  margin: 10px 0 8px;
+}
+
+.tile__title--even { min-height: 39px; }
+.tile__title--sm { font-size: 13.5px; margin: 0 0 6px; }
+
+.tile__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.tile__meta {
+  font: 500 12px var(--font-sans);
+  color: var(--ink-45);
+}
+
+.tile__price {
+  font: 700 13px var(--font-sans);
+  color: var(--gold-deep);
+  white-space: nowrap;
+}
+
+/* Rejillas de tarjetas: se colapsan solas por el minmax(). */
+.grid-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.grid-tiles--wide { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.grid-fit { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+
+
+/* ----------------------------------------------------------------------------
+   5. PANELES Y AVISOS
+   -------------------------------------------------------------------------- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 32px;
+}
+
+.panel--lg { padding: 36px; }
+
+.panel--center {
+  padding: 70px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Tarjeta oscura de llamada a la acción. */
+.cta-dark {
+  background: var(--night);
+  border-radius: var(--r-md);
+  padding: 24px;
+  color: var(--on-night);
+}
+
+.cta-dark__title {
+  font: 600 11px var(--font-sans);
+  letter-spacing: .14em;
+  color: var(--gold-mid);
+  margin-bottom: 8px;
+}
+
+.cta-dark__text {
+  font: 400 13px/1.6 var(--font-sans);
+  color: var(--on-night-soft);
+  margin-bottom: 18px;
+}
+
+/* Enlace secundario dentro de una tarjeta oscura. */
+.cta-dark__link {
+  display: block;
+  text-align: center;
+  padding: 6px;
+  font: 600 12.5px var(--font-sans);
+  color: var(--on-night-mute);
+}
+
+.cta-dark__link:hover { color: var(--gold-light); }
+
+.alert {
+  font: 500 12.5px var(--font-sans);
+  color: var(--danger);
+  background: var(--danger-tint);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+}
+
+.notice {
+  background: var(--notice-bg);
+  border: 1px solid var(--notice-line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font: 500 12px/1.6 var(--font-sans);
+  color: var(--notice-ink);
+}
+
+
+/* ----------------------------------------------------------------------------
+   6. FORMULARIOS
+   -------------------------------------------------------------------------- */
+.field { display: block; }
+
+.field__label {
+  display: block;
+  font: 600 11px var(--font-sans);
+  letter-spacing: .1em;
+  color: var(--ink-45);
+}
+
+.field__input {
+  width: 100%;
+  margin-top: 7px;
+  padding: 13px 14px;
+  border: 1px solid var(--line-3);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font: 500 14px var(--font-sans);
+  color: var(--ink);
+  transition: border-color var(--t-fast);
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--gold-mid);
+  box-shadow: 0 0 0 3px var(--tint-gold);
+}
+
+/* Medida numérica destacada (ancho × alto). */
+.field__input--measure {
+  padding: 14px;
+  font: 700 20px var(--font-sans);
+  text-align: center;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+
+/* ----------------------------------------------------------------------------
+   7. INTERRUPTOR Y CONTADOR
+   -------------------------------------------------------------------------- */
+.switch {
+  width: 44px;
+  height: 26px;
+  flex: none;
+  border-radius: var(--r-pill);
+  padding: 3px;
+  background: #e2ddd1;
+  transition: background var(--t-fast);
+}
+
+.switch--on { background: var(--gold-grad); }
+
+.switch__knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+  transition: transform var(--t-fast);
+}
+
+.switch--on .switch__knob { transform: translateX(18px); }
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.counter__btn {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-3);
+  background: var(--surface-2);
+  font: 700 16px var(--font-sans);
+  color: var(--ink-80);
+  cursor: pointer;
+  transition: border-color var(--t-fast);
+}
+
+.counter__btn:hover { border-color: var(--gold-mid); }
+
+.counter__val {
+  font: 700 16px var(--font-sans);
+  min-width: 20px;
+  text-align: center;
+}
+
+
+/* ----------------------------------------------------------------------------
+   8. CARGA
+   -------------------------------------------------------------------------- */
+@keyframes cr-spin { to { transform: rotate(360deg); } }
+
+.spinner {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid rgba(184, 146, 75, .25);
+  border-top-color: var(--gold-dark);
+  animation: cr-spin .9s linear infinite;
+  margin-bottom: 26px;
+}
+
+.progress-bar {
+  width: 280px;
+  max-width: 100%;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: rgba(23, 20, 15, .08);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+/* El ancho lo fija la lógica en línea. */
+.progress-bar__fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--gold-grad-h);
+  transition: width .3s ease;
+}
+
+
+/* ----------------------------------------------------------------------------
+   9. COMPARADOR ANTES / DESPUÉS
+   ----------------------------------------------------------------------------
+   Usado en la portada (estático), en la ficha de proyecto y en la simulación
+   IA. El recorte, la línea y el tirador reciben su posición en línea porque
+   dependen del estado del deslizador.
+   -------------------------------------------------------------------------- */
+.ba {
+  position: relative;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+}
+
+.ba--hero {
+  height: 400px;
+  display: flex;
+  border-color: var(--line-gold);
+  border-radius: var(--r-md);
+}
+
+.ba--detail { height: 430px; }
+.ba--sim { height: 460px; border-radius: var(--r-lg); }
+
+.ba__half { flex: 1; }
+
+.ba__divider {
+  width: 2px;
+  flex: none;
+  background: linear-gradient(180deg, var(--gold), #8a6a33);
+}
+
+.ba__layer { position: absolute; inset: 0; }
+
+/* Capa «después», recortada horizontalmente por clip-path en línea. */
+.ba__clip { position: absolute; inset: 0; }
+
+.ba__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--gold);
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+
+.ba__handle {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--gold-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 16px var(--font-sans);
+  box-shadow: var(--shadow-handle);
+  pointer-events: none;
+}
+
+.ba__tag {
+  position: absolute;
+  top: 14px;
+  font: 700 10px var(--font-sans);
+  letter-spacing: .14em;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  pointer-events: none;
+}
+
+.ba__tag--left { left: 14px; }
+.ba__tag--right { right: 14px; }
+.ba__tag--gold { color: var(--gold-ink); background: var(--gold); }
+.ba__tag--dark { color: var(--on-night-alt); background: rgba(6, 5, 4, .65); }
+.ba__tag--dim { color: var(--on-night-mid); background: rgba(6, 5, 4, .7); }
+
+.ba__hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 600 10.5px var(--font-sans);
+  letter-spacing: .06em;
+  color: var(--on-night-alt);
+  background: rgba(6, 5, 4, .6);
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.ba__mark {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  font: 700 11px var(--font-sans);
+  letter-spacing: .2em;
+  color: rgba(243, 237, 225, .75);
+  pointer-events: none;
+}
+
+/* Deslizador invisible superpuesto: aporta arrastre táctil y de teclado. */
+.ba__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.ba__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 56px;
+  height: 56px;
+}
+
+.ba__range::-moz-range-thumb {
+  width: 56px;
+  height: 56px;
+  border: none;
+  background: transparent;
+}
+
+
+/* ----------------------------------------------------------------------------
+   10. LISTAS DE DATOS
+   -------------------------------------------------------------------------- */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.spec {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.spec__label {
+  font: 600 10px var(--font-sans);
+  letter-spacing: .12em;
+  color: var(--ink-45);
+  margin-bottom: 6px;
+}
+
+.spec__value { font: 700 16px var(--font-sans); }
+.spec__value--gold { color: var(--gold-deep); }
+
+.mat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mat-list__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 13.5px var(--font-sans);
+  color: var(--ink-80);
+}
+
+.mat-list__dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--gold-grad);
+}
+
+.badge-ok {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge-ok__mark {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ok);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 13px var(--font-sans);
+}
+
+.badge-ok__text {
+  font: 700 12px var(--font-sans);
+  letter-spacing: .14em;
+  color: var(--ok-ink);
+}

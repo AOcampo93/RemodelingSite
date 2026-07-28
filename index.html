@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clever Reform — Painéis, gesso, iluminação e decoração</title>
+<meta name="description" content="Projetos reais de painéis decorativos, gesso cartonado e iluminação. Meça a sua parede com uma foto e receba um intervalo de preço em minutos.">
+<meta name="theme-color" content="#060504">
+
+<!-- Tipografia -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!--
+  Folhas de estilo — a ORDEM é obrigatória, a cascata depende dela:
+    base        tokens (cores, tipos, medidas), reset e utilitários
+    layout      shell, cabeçalho, secções e rodapé
+    components  peças reutilizáveis (botões, chips, cartões, formulários…)
+    pages       blocos exclusivos de cada ecrã
+    responsive  TODAS as media queries do projeto
+-->
+<link rel="stylesheet" href="./assets/css/base.css">
+<link rel="stylesheet" href="./assets/css/layout.css">
+<link rel="stylesheet" href="./assets/css/components.css">
+<link rel="stylesheet" href="./assets/css/pages.css">
+<link rel="stylesheet" href="./assets/css/responsive.css">
+
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div class="app">
+
+<!-- ==========================================================================
+     CABEÇALHO
+     ====================================================================== -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="brand" onClick="{{goHome}}">
+      <div class="brand__mark"></div>
+      <div class="brand__name">CLEVER <span>REFORM</span></div>
+    </div>
+    <nav class="site-nav">
+      <span class="site-nav__link" onClick="{{goHome}}">INÍCIO</span>
+      <span class="site-nav__link" onClick="{{goCatalogAll}}">PROJETOS</span>
+    </nav>
+    <button class="btn btn--gold btn--sm site-header__cta" onClick="{{startQuote}}">ORÇAMENTO RÁPIDO</button>
+  </div>
+</header>
+
+
+<!-- ==========================================================================
+     ECRÃ 1 · PORTADA
+     ====================================================================== -->
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Home">
+
+  <!-- 1.1 Cabeçalho principal -->
+  <section class="hero">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow eyebrow--on-dark hero__eyebrow">PAINÉIS · GESSO · ILUMINAÇÃO · DECORAÇÃO</span>
+        <h1 class="hero__title">O seu espaço, renovado com precisão.</h1>
+        <p class="hero__lead">Explore projetos reais, meça a sua parede com uma simples foto e receba um intervalo de preço em minutos — sem visitas desnecessárias.</p>
+        <div class="hero__actions">
+          <button class="btn btn--gold btn--lg" onClick="{{startQuote}}">ORÇAMENTO EM 2 MINUTOS</button>
+          <button class="btn btn--ghost btn--lg" onClick="{{goCatalogAll}}">VER PROJETOS</button>
+        </div>
+        <div class="hero__points">
+          <span>Orçamento instantâneo</span>
+          <span class="hero__sep">·</span>
+          <span>Simulação IA do seu espaço</span>
+          <span class="hero__sep">·</span>
+          <span>Visita técnica gratuita</span>
+        </div>
+      </div>
+      <div class="ba ba--hero">
+        <div class="ba__half stub stub--before-dark"><span class="stub__label stub__label--dark">foto: antes</span></div>
+        <div class="ba__divider"></div>
+        <div class="ba__half stub stub--after-dark"><span class="stub__label stub__label--gold">foto: depois</span></div>
+        <span class="ba__tag ba__tag--left ba__tag--dim">ANTES</span>
+        <span class="ba__tag ba__tag--right ba__tag--gold">DEPOIS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1.2 Categorias -->
+  <section class="section section--first section--flush">
+    <span class="eyebrow section__eyebrow">CATEGORIAS</span>
+    <h2 class="title-lg section__title">O que fazemos</h2>
+    <div class="grid-fit">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
+        <div class="cat-card" onClick="{{c.onClick}}">
+          <div class="cat-card__icon"><i></i><i></i><i></i></div>
+          <div class="cat-card__name">{{c.name}}</div>
+          <div class="cat-card__desc">{{c.desc}}</div>
+          <div class="cat-card__link">{{c.count}} PROJETOS →</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- 1.3 Projetos em destaque -->
+  <section class="section">
+    <div class="section__head">
+      <h2 class="title-lg">Projetos em destaque</h2>
+      <span class="section__more" onClick="{{goCatalogAll}}">VER TODOS →</span>
+    </div>
+    <div class="grid-tiles">
+      <sc-for list="{{featured}}" as="p" hint-placeholder-count="4">
+        <div class="tile" onClick="{{p.open}}">
+          <div class="tile__photo stub"><span class="stub__label">foto: {{p.label}}</span></div>
+          <div class="tile__body">
+            <span class="tag-cat">{{p.catName}}</span>
+            <div class="tile__title tile__title--even">{{p.title}}</div>
+            <div class="tile__foot">
+              <span class="tile__meta">{{p.meta}}</span>
+              <span class="tile__price">desde {{p.fromPrice}}</span>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- 1.4 Como funciona -->
+  <section class="section section--last">
+    <h2 class="title-lg section__title">Como funciona</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-card__num">1</div>
+        <div class="how-card__title">Escolha o projeto</div>
+        <div class="how-card__text">Explore o catálogo e toque em «Quero algo parecido» no projeto que o inspira.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-card__num">2</div>
+        <div class="how-card__title">Envie as medidas</div>
+        <div class="how-card__text">Escreva largura × altura — ou tire uma foto com uma folha A4 na parede e nós medimos por si.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-card__num">3</div>
+        <div class="how-card__title">Receba preço e simulação</div>
+        <div class="how-card__text">Intervalo de preço imediato e uma simulação IA de como ficaria o seu espaço.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1.5 Franja final -->
+  <section class="band">
+    <div class="band__inner">
+      <h2 class="band__title">Pronto para transformar a sua casa?</h2>
+      <button class="btn btn--gold btn--lg" onClick="{{startQuote}}">COMEÇAR ORÇAMENTO</button>
+    </div>
+  </section>
+
+</div>
+</sc-if>
+
+
+<!-- ==========================================================================
+     ECRÃ 2 · CATÁLOGO
+     ====================================================================== -->
+<sc-if value="{{isCatalog}}" hint-placeholder-val="{{ false }}">
+<div class="catalog" data-screen-label="Catálogo">
+  <span class="eyebrow section__eyebrow">CATÁLOGO</span>
+  <h1 class="catalog__title">Projetos</h1>
+  <p class="catalog__lead">{{resultCount}} projetos reais — toque num para ver detalhes e pedir um orçamento igual.</p>
+
+  <div class="chip-row filters">
+    <sc-for list="{{catChips}}" as="c" hint-placeholder-count="5">
+      <button class="{{c.cls}}" onClick="{{c.onClick}}">{{c.label}}</button>
+    </sc-for>
+  </div>
+  <div class="chip-row filters filters--last">
+    <span class="filters__label">ÁREA</span>
+    <sc-for list="{{areaChips}}" as="c" hint-placeholder-count="4">
+      <button class="{{c.cls}}" onClick="{{c.onClick}}">{{c.label}}</button>
+    </sc-for>
+  </div>
+
+  <div class="grid-tiles grid-tiles--wide">
+    <sc-for list="{{catalogItems}}" as="p" hint-placeholder-count="6">
+      <div class="tile" onClick="{{p.open}}">
+        <div class="tile__photo tile__photo--tall stub"><span class="stub__label">foto: {{p.label}}</span></div>
+        <div class="tile__body">
+          <span class="tag-cat">{{p.catName}}</span>
+          <div class="tile__title">{{p.title}}</div>
+          <div class="tile__foot">
+            <span class="tile__meta">{{p.meta}}</span>
+            <span class="tile__price">desde {{p.fromPrice}}</span>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+
+<!-- ==========================================================================
+     ECRÃ 3 · FICHA DE PROJETO
+     ====================================================================== -->
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+<div class="detail" data-screen-label="Ficha de projeto">
+  <span class="detail__back" onClick="{{goCatalogAll}}">← Voltar aos projetos</span>
+
+  <div class="detail__grid">
+
+    <!-- 3.1 Galeria com comparador -->
+    <div class="detail__media">
+      <div class="ba ba--detail">
+        <div class="ba__layer stub stub--before">
+          <span class="stub__label stub__label--shift-r">foto: antes</span>
+        </div>
+        <div class="ba__clip" style="{{baClip}}">
+          <div class="ba__layer stub stub--after">
+            <span class="stub__label stub__label--after stub__label--shift-l">foto: depois — {{proj.label}}</span>
+          </div>
+        </div>
+        <div class="ba__line" style="{{baLine}}"></div>
+        <div class="ba__handle" style="{{baHandle}}">⇔</div>
+        <span class="ba__tag ba__tag--left ba__tag--gold">DEPOIS</span>
+        <span class="ba__tag ba__tag--right ba__tag--dark">ANTES</span>
+        <input class="ba__range" type="range" min="8" max="92" value="{{baPos}}" onChange="{{baInput}}" aria-label="Comparar antes e depois">
+        <span class="ba__hint">ARRASTE PARA COMPARAR</span>
+      </div>
+      <div class="detail__thumbs">
+        <sc-for list="{{projThumbs}}" as="t" hint-placeholder-count="4">
+          <div class="detail__thumb stub stub--fine"><span class="stub__label stub__label--bare">{{t}}</span></div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- 3.2 Dados do projeto -->
+    <div class="detail__aside">
+      <span class="tag-cat tag-cat--lg detail__tag">{{proj.catName}}</span>
+      <h1 class="detail__title">{{proj.title}}</h1>
+      <p class="detail__desc">{{proj.desc}}</p>
+
+      <div class="spec-grid detail__specs">
+        <div class="spec">
+          <div class="spec__label">ÁREA</div>
+          <div class="spec__value">{{proj.areaText}}</div>
+        </div>
+        <div class="spec">
+          <div class="spec__label">EXECUÇÃO</div>
+          <div class="spec__value">{{proj.daysText}}</div>
+        </div>
+        <div class="spec">
+          <div class="spec__label">INTERVALO</div>
+          <div class="spec__value spec__value--gold">{{proj.rangeText}}</div>
+        </div>
+      </div>
+
+      <div class="label-caps detail__mats-title">MATERIAIS E ACABAMENTOS</div>
+      <div class="mat-list detail__mats">
+        <sc-for list="{{projMats}}" as="m" hint-placeholder-count="3">
+          <div class="mat-list__item"><span class="mat-list__dot"></span>{{m}}</div>
+        </sc-for>
+      </div>
+
+      <div class="cta-dark">
+        <div class="cta-dark__title">QUER ALGO ASSIM NO SEU ESPAÇO?</div>
+        <div class="cta-dark__text">Orçamento instantâneo com as suas medidas — serviço e acabamento já pré-selecionados a partir deste projeto.</div>
+        <div class="action-stack">
+          <button class="btn btn--gold btn--block-sm" onClick="{{fromProject}}">QUERO ALGO PARECIDO</button>
+          <button class="btn btn--ghost btn--block-sm" onClick="{{startQuote}}">ORÇAMENTO RÁPIDO DO ZERO</button>
+          <a class="cta-dark__link" href="{{waProjHref}}" target="_blank" rel="noopener">Falar no WhatsApp sobre este projeto</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 3.3 Projetos relacionados -->
+  <div class="detail__related">
+    <h2 class="detail__related-title">Projetos relacionados</h2>
+    <div class="grid-tiles">
+      <sc-for list="{{related}}" as="p" hint-placeholder-count="3">
+        <div class="tile" onClick="{{p.open}}">
+          <div class="tile__photo tile__photo--short stub"><span class="stub__label">foto: {{p.label}}</span></div>
+          <div class="tile__body tile__body--sm">
+            <div class="tile__title tile__title--sm">{{p.title}}</div>
+            <span class="tile__meta">{{p.meta}}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+
+<!-- ==========================================================================
+     ECRÃ 4 · WIZARD DE ORÇAMENTO
+     ====================================================================== -->
+<sc-if value="{{isWizard}}" hint-placeholder-val="{{ false }}">
+<div class="wizard" data-screen-label="Orçamento — wizard">
+  <span class="eyebrow wizard__eyebrow">ORÇAMENTO RÁPIDO</span>
+
+  <!-- 4.1 Barra de progresso -->
+  <div class="prog">
+    <sc-for list="{{progItems}}" as="s" hint-placeholder-count="5">
+      <div class="prog__step">
+        <div class="{{s.lineCls}}"></div>
+        <div class="{{s.dotCls}}">{{s.num}}</div>
+        <div class="{{s.labCls}}">{{s.label}}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <!-- 4.2 Passo: serviço e acabamento -->
+  <sc-if value="{{stepService}}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Passo — Serviço">
+    <h2 class="step-title">O que pretende fazer?</h2>
+    <p class="step-lede">Escolha o serviço e o acabamento — pode mudar de ideias a qualquer momento.</p>
+    <div class="svc-grid">
+      <sc-for list="{{svcCards}}" as="s" hint-placeholder-count="4">
+        <div class="{{s.cls}}" onClick="{{s.onClick}}">
+          <div class="svc-card__head">
+            <span class="svc-card__name">{{s.name}}</span>
+            <span class="{{s.checkCls}}">✓</span>
+          </div>
+          <div class="svc-card__desc">{{s.desc}}</div>
+          <div class="svc-card__unit">cotado por {{s.unit}}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div class="label-caps svc-finish-title">ACABAMENTO</div>
+    <div class="chip-row svc-finish">
+      <sc-for list="{{matChips}}" as="m" hint-placeholder-count="4">
+        <button class="{{m.cls}}" onClick="{{m.onClick}}"><span class="mat-chip__sw" style="{{m.sw}}"></span>{{m.name}}</button>
+      </sc-for>
+    </div>
+    <div class="row-end">
+      <button class="{{contServiceCls}}" onClick="{{contService}}">CONTINUAR →</button>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- 4.3 Passo: registo -->
+  <sc-if value="{{stepLead}}" hint-placeholder-val="{{ false }}">
+  <div class="panel" data-screen-label="Passo — Registo">
+    <h2 class="step-title step-title--sm">Crie o seu acesso gratuito</h2>
+    <p class="step-lede">Desbloqueia <strong>{{creditsText}} orçamentos</strong> e <strong>{{creditsText}} simulações IA</strong> — sem qualquer compromisso.</p>
+    <div class="field-grid lead-form">
+      <label class="field">
+        <span class="field__label">NOME</span>
+        <input class="field__input" value="{{leadName}}" onChange="{{onLeadName}}" placeholder="O seu nome" autocomplete="name">
+      </label>
+      <label class="field">
+        <span class="field__label">TELEMÓVEL</span>
+        <input class="field__input" value="{{leadPhone}}" onChange="{{onLeadPhone}}" placeholder="9XX XXX XXX" type="tel" inputMode="tel" autocomplete="tel">
+      </label>
+      <label class="field">
+        <span class="field__label">EMAIL</span>
+        <input class="field__input" value="{{leadEmail}}" onChange="{{onLeadEmail}}" placeholder="nome@email.pt" type="email" inputMode="email" autocomplete="email">
+      </label>
+      <label class="field">
+        <span class="field__label">CIDADE</span>
+        <input class="field__input" value="{{leadCity}}" onChange="{{onLeadCity}}" placeholder="Lisboa" autocomplete="address-level2">
+      </label>
+    </div>
+    <sc-if value="{{leadHintShow}}" hint-placeholder-val="{{ false }}">
+      <div class="alert">Preencha nome, telemóvel e um email válido para continuar.</div>
+    </sc-if>
+    <p class="lead-note">As suas fotos e dados são usados apenas para calcular medidas e gerar a sua simulação. Pode pedir a eliminação a qualquer momento.</p>
+    <div class="step-nav">
+      <span class="link-quiet" onClick="{{backToService}}">← Voltar</span>
+      <button class="btn btn--gold" onClick="{{contLead}}">DESBLOQUEAR ORÇAMENTO →</button>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- 4.4 Passo: como medir -->
+  <sc-if value="{{stepMeasure}}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Passo — Medidas (escolha)">
+    <h2 class="step-title">Como quer indicar as medidas?</h2>
+    <p class="step-lede step-lede--wide">Ambas as opções servem — escolha a mais cómoda para si.</p>
+    <div class="pick-grid">
+      <div class="pick-card" onClick="{{pickManual}}">
+        <div class="icon-ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pick-card__title">Tenho as medidas</div>
+        <div class="pick-card__text">Indique largura × altura e calculamos os m² automaticamente.</div>
+      </div>
+      <div class="pick-card pick-card--rec" onClick="{{pickPhoto}}">
+        <span class="pick-card__badge">RECOMENDADO</span>
+        <div class="icon-cam">
+          <div class="icon-cam__top"></div>
+          <div class="icon-cam__lens"></div>
+        </div>
+        <div class="pick-card__title">Medir com uma foto</div>
+        <div class="pick-card__text">Cole uma folha A4 na parede, tire uma foto — nós medimos por si com precisão de ±5%.</div>
+      </div>
+    </div>
+    <span class="link-quiet" onClick="{{backToService}}">← Voltar</span>
+  </div>
+  </sc-if>
+
+  <!-- 4.5 Passo: medidas manuais -->
+  <sc-if value="{{stepManual}}" hint-placeholder-val="{{ false }}">
+  <div class="panel" data-screen-label="Passo — Medidas manuais">
+    <h2 class="step-title step-title--sm">As medidas da sua parede</h2>
+    <p class="step-lede">Uma fita métrica basta — meça de canto a canto. Valores aproximados servem.</p>
+    <div class="measure-grid">
+      <label class="field">
+        <span class="field__label">LARGURA (m)</span>
+        <input class="field__input field__input--measure" value="{{mW}}" onChange="{{onW}}" inputMode="decimal">
+      </label>
+      <label class="field">
+        <span class="field__label">ALTURA (m)</span>
+        <input class="field__input field__input--measure" value="{{mH}}" onChange="{{onH}}" inputMode="decimal">
+      </label>
+    </div>
+    <div class="diagram">
+      <div class="diagram__inner">
+        <div class="diagram__w">← {{diagWLabel}} →</div>
+        <div class="diagram__row">
+          <div class="diagram__h">← {{diagHLabel}} →</div>
+          <div class="diagram__box" style="{{diagStyle}}">
+            <span class="diagram__area">{{manualAreaText}}</span>
+            <span class="diagram__cap">ÁREA A TRABALHAR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step-nav">
+      <span class="link-quiet" onClick="{{backToMeasure}}">← Voltar</span>
+      <button class="btn btn--gold" onClick="{{contManual}}">CONTINUAR →</button>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- 4.6 Passo: instruções da foto -->
+  <sc-if value="{{stepPhotoIntro}}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Passo — Foto: instruções">
+    <h2 class="step-title step-title--sm">Medir com uma foto</h2>
+    <p class="step-lede">Usamos uma folha A4 como referência de escala. Siga estes 4 passos — demora menos de um minuto.</p>
+
+    <div class="stack-12 howto-list">
+      <div class="howto">
+        <div class="howto__num">1</div>
+        <div>
+          <div class="howto__title">Cole a folha A4 plana na parede</div>
+          <div class="howto__text">No centro da zona a trabalhar, bem esticada, com fita-cola nos 4 cantos.</div>
+        </div>
+      </div>
+      <div class="howto">
+        <div class="howto__num">2</div>
+        <div>
+          <div class="howto__title">Afaste-se até apanhar toda a parede</div>
+          <div class="howto__text">A parede completa deve caber no enquadramento, de canto a canto.</div>
+        </div>
+      </div>
+      <div class="howto">
+        <div class="howto__num">3</div>
+        <div>
+          <div class="howto__title">Fotografe o mais de frente possível</div>
+          <div class="howto__text">Evite ângulos inclinados — quanto mais frontal, mais precisa a medição.</div>
+        </div>
+      </div>
+      <div class="howto">
+        <div class="howto__num">4</div>
+        <div>
+          <div class="howto__title">Boa luz, sem sombras fortes</div>
+          <div class="howto__text">Luz natural é ideal. Não use flash diretamente sobre a folha.</div>
+        </div>
+      </div>
+    </div>
+
+    <sc-if value="{{exampleOpen}}" hint-placeholder-val="{{ false }}">
+      <div class="example-grid">
+        <div class="example example--good">
+          <div class="example__shot stub stub--good">
+            <div class="example__sheet"></div>
+            <span class="example__hint example__hint--good">parede completa · folha ao centro</span>
+          </div>
+          <div class="example__verdict example__verdict--good">✓ BOA FOTO — frontal, tudo no enquadramento</div>
+        </div>
+        <div class="example example--bad">
+          <div class="example__shot stub stub--bad">
+            <div class="example__sheet example__sheet--tilt"></div>
+            <span class="example__hint example__hint--bad">ângulo inclinado · parede cortada</span>
+          </div>
+          <div class="example__verdict example__verdict--bad">✕ EVITAR — de lado, folha na borda</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <div class="photo-actions">
+      <button class="btn btn--outline" onClick="{{toggleExample}}">{{exLabel}}</button>
+      <a class="link-gold" href="#" onClick="{{fakeDownload}}">↓ Descarregar marcador A4 (PDF) — deteção ainda mais precisa</a>
+    </div>
+    <div class="notice photo-tip">Parede branca + folha branca? Use uma folha de cor ou cole a folha sobre uma cartolina escura.</div>
+    <div class="step-nav">
+      <span class="link-quiet" onClick="{{backToMeasure}}">← Voltar</span>
+      <button class="btn btn--gold" onClick="{{openCamera}}">ABRIR CÂMARA →</button>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- 4.7 Passo: ajustar cantos -->
+  <sc-if value="{{stepAdjust}}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Passo — Foto: ajustar cantos">
+    <h2 class="step-title step-title--sm">Marcámos bem a sua folha?</h2>
+    <p class="step-lede">Arraste os cantos dourados até coincidirem exatamente com a folha A4.</p>
+
+    <div class="adjust room--base" ref="{{adjRef}}">
+      <div class="room__grain"></div>
+      <div class="room__window room__window--framed"></div>
+      <div class="room__skirt room__skirt--edged"></div>
+      <div class="adjust__sheet"></div>
+      <svg class="adjust__svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polygon class="adjust__poly" points="{{polyPoints}}"></polygon>
+      </svg>
+      <sc-for list="{{cornerItems}}" as="c" hint-placeholder-count="4">
+        <div class="corner" style="{{c.style}}" onPointerDown="{{c.down}}"><div class="corner__dot"></div></div>
+      </sc-for>
+      <span class="adjust__note">foto simulada — a sua parede</span>
+      <span class="{{adjBadgeCls}}">{{adjBadgeText}}</span>
+    </div>
+
+    <div class="adjust__legend">
+      <span class="adjust__legend-dot"></span>
+      Os 4 cantos definem a escala real (21 × 29,7 cm) — corrigimos a perspetiva de toda a parede a partir deles.
+    </div>
+    <div class="step-nav">
+      <button class="btn btn--outline" onClick="{{retake}}">↺ Repetir foto</button>
+      <button class="btn btn--gold" onClick="{{confirmCorners}}">CONFIRMAR CANTOS →</button>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- 4.8 Passo: a processar -->
+  <sc-if value="{{stepProcessing}}" hint-placeholder-val="{{ false }}">
+  <div class="panel panel--center" data-screen-label="Passo — Foto: processamento">
+    <div class="spinner"></div>
+    <div class="proc__msg">{{procMsg}}</div>
+    <div class="proc__sub">Normalmente demora poucos segundos</div>
+  </div>
+  </sc-if>
+
+  <!-- 4.9 Passo: resultado da medição -->
+  <sc-if value="{{stepMeasureResult}}" hint-placeholder-val="{{ false }}">
+  <div class="panel panel--lg" data-screen-label="Passo — Foto: resultado">
+    <div class="badge-ok measured">
+      <span class="badge-ok__mark">✓</span>
+      <span class="badge-ok__text">MEDIÇÃO CONCLUÍDA</span>
+    </div>
+    <div class="measured__num">
+      <span class="measured__value">≈ 14–15 m²</span>
+      <span class="measured__tag">CONFIANÇA ALTA</span>
+    </div>
+    <div class="measured__sub">Parede de ~4,2 m × 3,5 m, corrigida de perspetiva</div>
+    <div class="label-caps measured__title">DETETADO NA FOTO</div>
+    <div class="chip-row measured__chips">
+      <span class="info-chip">Janela ~1,2 × 1,1 m — descontada da área</span>
+      <span class="info-chip">2 tomadas elétricas</span>
+      <span class="info-chip">Rodapé</span>
+    </div>
+    <div class="step-nav">
+      <span class="link-quiet" onClick="{{pickPhoto}}">↺ Medir novamente</span>
+      <button class="btn btn--gold" onClick="{{contToMods}}">CONTINUAR →</button>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- 4.10 Passo: detalhes e extras -->
+  <sc-if value="{{stepMods}}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Passo — Detalhes">
+    <h2 class="step-title">Detalhes do projeto</h2>
+    <p class="step-lede">Ajuste à vontade — o intervalo atualiza em tempo real e não gasta créditos.</p>
+
+    <div class="stack-10 mod-list">
+      <sc-for list="{{modItems}}" as="m" hint-placeholder-count="3">
+        <div class="mod-row" onClick="{{m.onClick}}">
+          <div class="mod-row__body">
+            <div class="mod-row__name">{{m.name}}</div>
+            <div class="mod-row__sub">{{m.sub}}</div>
+          </div>
+          <span class="mod-row__tag">{{m.tag}}</span>
+          <div class="{{m.switchCls}}"><div class="switch__knob"></div></div>
+        </div>
+      </sc-for>
+      <div class="mod-row mod-row--static">
+        <div class="mod-row__body">
+          <div class="mod-row__name">Pontos de luz LED</div>
+          <div class="mod-row__sub">Focos de embutir ou spots orientáveis</div>
+        </div>
+        <span class="mod-row__tag">+18 € / ponto</span>
+        <div class="counter">
+          <button class="counter__btn" onClick="{{ledMinus}}" aria-label="Menos um ponto de luz">−</button>
+          <span class="counter__val">{{ledCount}}</span>
+          <button class="counter__btn" onClick="{{ledPlus}}" aria-label="Mais um ponto de luz">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="live-range">
+      <span class="live-range__label">INTERVALO ATUAL</span>
+      <span class="live-range__value">{{liveRangeText}}</span>
+    </div>
+    <div class="step-nav">
+      <span class="link-quiet" onClick="{{backToMeasure}}">← Medidas</span>
+      <button class="btn btn--gold" onClick="{{contMods}}">VER O MEU ORÇAMENTO →</button>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- 4.11 Passo: orçamento final -->
+  <sc-if value="{{stepResult}}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Passo — Resultado">
+    <div class="quote">
+      <div class="quote__eyebrow">A SUA ESTIMATIVA</div>
+      <div class="quote__value">{{resultRange}}</div>
+      <div class="quote__meta">{{resultMeta}}</div>
+      <div class="quote__list">
+        <span>✓ &nbsp;Material e mão de obra incluídos</span>
+        <span>✓ &nbsp;Estrutura, fixações e acabamento final</span>
+        <span>✓ &nbsp;Limpeza da obra no final</span>
+      </div>
+      <div class="quote__legal">Valor indicativo, confirmado em <strong>visita técnica gratuita</strong>. O orçamento final considera o estado real da superfície e os acessos.</div>
+    </div>
+    <div class="quote__counters">
+      <span>{{quoteCounterText}}</span>
+      <span>{{previewLeftText}}</span>
+    </div>
+    <div class="action-stack">
+      <button class="btn btn--gold btn--block" onClick="{{goPreview}}">VER COMO FICARIA — SIMULAÇÃO IA</button>
+      <a class="btn btn--dark btn--block" href="{{waHref}}" target="_blank" rel="noopener">PEDIR VISITA TÉCNICA — WHATSAPP</a>
+      <span class="link-quiet link-quiet--center" onClick="{{restart}}">↺ Recomeçar orçamento</span>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+</sc-if>
+
+
+<!-- ==========================================================================
+     ECRÃ 5 · SIMULAÇÃO IA
+     ====================================================================== -->
+<sc-if value="{{isPreview}}" hint-placeholder-val="{{ false }}">
+<div class="sim" data-screen-label="Simulação IA">
+  <span class="eyebrow sim__eyebrow">SIMULAÇÃO IA</span>
+  <h2 class="sim__title">O seu espaço, {{prevMatName}}</h2>
+
+  <!-- 5.1 A gerar -->
+  <sc-if value="{{prevLoading}}" hint-placeholder-val="{{ false }}">
+    <div class="panel panel--center">
+      <div class="spinner"></div>
+      <div class="sim__loading-title">A gerar a simulação do seu espaço…</div>
+      <div class="progress-bar"><div class="progress-bar__fill" style="{{prevBar}}"></div></div>
+      <div class="sim__pct">{{prevPctText}} — normalmente demora 10 a 25 segundos</div>
+    </div>
+  </sc-if>
+
+  <!-- 5.2 Resultado -->
+  <sc-if value="{{prevReady}}" hint-placeholder-val="{{ false }}">
+    <div>
+      <div class="ba ba--sim">
+        <div class="room room--base">
+          <div class="room__window room__window--framed"></div>
+          <div class="room__skirt"></div>
+          <span class="room__caption">a sua foto original</span>
+        </div>
+        <div class="ba__clip" style="{{prevClip}}">
+          <div class="room room--sim">
+            <div class="room__slats"></div>
+            <div class="room__window room__window--sim"></div>
+            <div class="room__skirt room__skirt--sim"></div>
+            <span class="room__caption room__caption--sim">simulação: {{prevMatName}}</span>
+          </div>
+        </div>
+        <div class="ba__line" style="{{prevLine}}"></div>
+        <div class="ba__handle" style="{{prevHandle}}">⇔</div>
+        <span class="ba__tag ba__tag--left ba__tag--gold">DEPOIS</span>
+        <span class="ba__tag ba__tag--right ba__tag--dark">ANTES</span>
+        <span class="ba__mark">CLEVER REFORM</span>
+        <input class="ba__range" type="range" min="8" max="92" value="{{prevPos}}" onChange="{{prevInput}}" aria-label="Comparar simulação">
+      </div>
+
+      <div class="sim__toolbar">
+        <div class="chip-row">
+          <span class="sim__toolbar-label">EXPERIMENTAR OUTRO ACABAMENTO</span>
+          <sc-for list="{{prevMats}}" as="m" hint-placeholder-count="4">
+            <button class="{{m.cls}}" onClick="{{m.onClick}}"><span class="mat-chip__sw mat-chip__sw--sm" style="{{m.sw}}"></span>{{m.name}}</button>
+          </sc-for>
+        </div>
+        <span class="sim__credits">{{previewLeftText}}</span>
+      </div>
+
+      <div class="action-stack">
+        <a class="btn btn--gold btn--block" href="{{waHref}}" target="_blank" rel="noopener">ADORO — PEDIR VISITA TÉCNICA</a>
+        <div class="sim__links">
+          <span class="link-gold" onClick="{{fakeDownload}}">↓ Descarregar imagem</span>
+          <span class="link-quiet" onClick="{{backToResult}}">← Voltar ao orçamento</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+
+<!-- ==========================================================================
+     RODAPÉ
+     ====================================================================== -->
+<sc-if value="{{showFooter}}" hint-placeholder-val="{{ true }}">
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <div class="brand">
+        <div class="brand__mark"></div>
+        <div class="brand__name">CLEVER <span>REFORM</span></div>
+      </div>
+      <p class="site-footer__about">Painéis decorativos, gesso cartonado, iluminação arquitetónica e decoração de interiores. Lisboa e arredores.</p>
+    </div>
+    <div>
+      <div class="site-footer__title">CATEGORIAS</div>
+      <div class="stack-9">
+        <sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
+          <span class="site-footer__link" onClick="{{c.onClick}}">{{c.name}}</span>
+        </sc-for>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__title">CONTACTO</div>
+      <div class="stack-9 site-footer__contact">
+        <a class="site-footer__link" href="{{waHomeHref}}" target="_blank" rel="noopener">WhatsApp — resposta no próprio dia</a>
+        <span>geral@cleverreform.pt</span>
+        <span>Seg–Sáb · 8h–19h</span>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer__legal">
+    <div class="site-footer__legal-inner">
+      <span>© 2026 Clever Reform · Demo Olinix Studio</span>
+      <span>Privacidade · Termos · Tratamento de fotos</span>
+    </div>
+  </div>
+</footer>
+</sc-if>
+
+</div>
+</x-dc>
+
+<!-- ==========================================================================
+     LÓGICA
+     --------------------------------------------------------------------------
+     Estado, dados e navegação. Regra de estilo: aqui NUNCA se escrevem cores,
+     tipos ou espaçamentos — só nomes de classe definidos em assets/css/. As
+     únicas propriedades em linha são as que dependem do estado e não podem
+     existir como classe estática (percentagens de recorte, posição do cursor
+     do comparador, tamanho do diagrama de medidas e cor do acabamento).
+     ====================================================================== -->
+<script type="text/x-dc" data-dc-script data-props="{&quot;credits&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:3,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:1,&quot;max&quot;:10,&quot;section&quot;:&quot;Regras do negócio&quot;},&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;351912345678&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Regras do negócio&quot;}}">
+class Component extends DCLogic {
+  CATS = [
+    {id:'paineis',name:'Painéis',desc:'Ripados de madeira e revestimentos 3D de parede'},
+    {id:'gesso',name:'Gesso & Pladur',desc:'Tetos falsos, sancas e divisórias leves'},
+    {id:'iluminacao',name:'Iluminação',desc:'LED indireto, focos e projetos de luz'},
+    {id:'decoracao',name:'Decoração',desc:'Molduras, apainelados e acabamentos finais'}
+  ];
+  PROJECTS = [
+    {id:1,cat:'paineis',svc:'ripado',mat:'carvalho',title:'Painel ripado em carvalho com LED indireto',area:14,days:5,min:1250,max:1480,label:'sala · painel ripado + led',desc:'Parede de destaque na sala de estar: ripado de carvalho natural do chão ao teto, com fita LED embutida na lateral para uma luz quente e contínua ao fim do dia.',mats:['Ripado de carvalho natural','Fita LED COB 24V, 3000K','Estrutura em MDF hidrófugo']},
+    {id:2,cat:'gesso',svc:'tetofalso',mat:'lacado',title:'Teto flutuante com iluminação perimetral',area:18,days:7,min:1620,max:1980,label:'sala · teto flutuante',desc:'Teto falso em pladur com sanca perimetral e LED indireto regulável — o teto parece flutuar e a sala ganha profundidade sem qualquer candeeiro à vista.',mats:['Pladur standard 13 mm','Sanca perimetral contínua','Fita LED regulável 2700–4000K']},
+    {id:3,cat:'paineis',svc:'ripado',mat:'lacado',title:'Parede 3D geométrica no quarto principal',area:10,days:4,min:890,max:1100,label:'quarto · painel 3d',desc:'Cabeceira em painel 3D geométrico lacado à cor da parede — textura e sombra em vez de quadros, com iluminação rasante que muda o desenho ao longo do dia.',mats:['Painel 3D em MDF lacado','Primário + lacagem à cor','Fixação oculta']},
+    {id:4,cat:'iluminacao',svc:'sanca',mat:'lacado',title:'Sancas de luz e focos de embutir na sala',area:22,days:6,min:1450,max:1800,label:'sala · sancas + focos',desc:'Projeto de luz em três camadas: sanca perimetral para luz ambiente, focos de embutir sobre as zonas de estar e fita LED no móvel de TV.',mats:['Sanca em gesso cartonado','8 focos LED de embutir','Fita LED perimetral']},
+    {id:5,cat:'decoracao',svc:'moldura',mat:'lacado',title:'Molduras clássicas e papel de parede',area:16,days:3,min:640,max:820,label:'hall · molduras',desc:'Apainelado clássico em meia parede com molduras de poliuretano e papel de parede vinílico acima — um hall de entrada com presença, sem obras pesadas.',mats:['Molduras em poliuretano','Papel de parede vinílico','Pintura acetinada']},
+    {id:6,cat:'gesso',svc:'tetofalso',mat:'lacado',title:'Divisória em pladur com nichos retroiluminados',area:12,days:5,min:1080,max:1350,label:'open space · divisória',desc:'Divisória leve que separa a sala do escritório sem fechar o espaço: nichos abertos retroiluminados dos dois lados, prontos para livros e plantas.',mats:['Pladur duplo com isolamento acústico','Nichos com LED embutido','Acabamento pintado']},
+    {id:7,cat:'paineis',svc:'ripado',mat:'nogueira',title:'Cabeceira ripada em nogueira',area:8,days:3,min:760,max:940,label:'quarto · cabeceira ripada',desc:'Cabeceira em ripado de nogueira com iluminação LED lateral e base acústica — quente ao toque e absorve o som do quarto.',mats:['Ripado de nogueira','Iluminação LED lateral','Painel acústico de base']},
+    {id:8,cat:'iluminacao',svc:'sanca',mat:'lacado',title:'Projeto de luz integral para open space',area:25,days:8,min:2100,max:2650,label:'open space · projeto de luz',desc:'Iluminação completa de um open space: calhas magnéticas na zona de refeições, luz indireta na sala e focos orientáveis na cozinha.',mats:['Calhas magnéticas','Fita LED indireta','Focos orientáveis']}
+  ];
+  SERVICES = [
+    {id:'ripado',name:'Painel ripado / 3D',desc:'Revestimento de parede em madeira ou painel 3D',unit:'m²'},
+    {id:'tetofalso',name:'Teto falso em gesso',desc:'Teto flutuante ou liso, com ou sem iluminação',unit:'m²'},
+    {id:'sanca',name:'Sanca e LED indireto',desc:'Iluminação perimetral embutida em gesso',unit:'ml'},
+    {id:'moldura',name:'Molduras e apainelados',desc:'Painéis decorativos clássicos em parede',unit:'m²'}
+  ];
+  MATS = [
+    {id:'carvalho',name:'Carvalho natural',c:'#c89d68',min:78,max:95},
+    {id:'nogueira',name:'Nogueira',c:'#7a5236',min:88,max:110},
+    {id:'freixo',name:'Freixo claro',c:'#e2cda9',min:72,max:90},
+    {id:'lacado',name:'Lacado branco',c:'#f0ece3',min:65,max:82}
+  ];
+  PROC_MSGS = ['A corrigir a perspetiva…','A calcular a área da parede…','A detetar portas e janelas…'];
+  state = {
+    screen:'home', step:'service', catFilter:'all', areaFilter:'all', projectId:1,
+    service:null, material:'carvalho',
+    leadName:'', leadEmail:'', leadPhone:'', leadCity:'', leadTried:false, registered:false,
+    measureMode:null, mW:'4,2', mH:'3,5', exampleOpen:false,
+    corners:[{x:36,y:40},{x:52,y:39},{x:53,y:55},{x:35,y:56}], adjusted:false,
+    procIdx:0, mods:{teto:false,iso:false,altura:false}, led:0,
+    quotesUsed:0, prevUsed:0,
+    baPos:50, prevPct:0, prevReady:false, prevPos:50
+  };
+  componentWillUnmount(){ clearInterval(this.procT); clearInterval(this.prevT); }
+  nav(patch){ window.scrollTo(0,0); this.setState(patch); }
+  parse(v){ const n=parseFloat(String(v).replace(',','.')); return isNaN(n)?0:n; }
+  fmt(n){ n=Math.round(n/10)*10; return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €'; }
+  areaVal(){ if(this.state.measureMode==='photo') return 14.6; const a=this.parse(this.state.mW)*this.parse(this.state.mH); return a>0?a:0; }
+  quoteRange(){
+    const M=this.MATS.find(m=>m.id===this.state.material)||this.MATS[0];
+    const a=this.areaVal(); let min=a*M.min, max=a*M.max;
+    const {mods,led}=this.state;
+    if(mods.teto){min*=1.15;max*=1.15}
+    if(mods.altura){min*=1.10;max*=1.10}
+    if(mods.iso){min+=120;max+=120}
+    min+=led*18; max+=led*18;
+    min=Math.max(min,350); max=Math.max(max,min+80);
+    return {min,max};
+  }
+  svcOfCat(cat){ return ({paineis:'ripado',gesso:'tetofalso',iluminacao:'sanca',decoracao:'moldura'})[cat]||'ripado'; }
+  afterLeadStep(){ return this.state.registered ? 'measure' : 'lead'; }
+  startProcessing(){
+    clearInterval(this.procT);
+    this.setState({step:'processing',procIdx:0});
+    this.procT=setInterval(()=>{
+      this.setState(s=>{
+        if(s.procIdx>=this.PROC_MSGS.length-1){ clearInterval(this.procT); return {step:'measureResult',measureMode:'photo'}; }
+        return {procIdx:s.procIdx+1};
+      });
+    },1000);
+  }
+  startPreview(){
+    clearInterval(this.prevT);
+    this.setState(s=>({screen:'preview',prevPct:0,prevReady:false,prevUsed:s.prevUsed+1}));
+    window.scrollTo(0,0);
+    this.prevT=setInterval(()=>{
+      this.setState(s=>{
+        const p=Math.min(100,s.prevPct+Math.random()*13+5);
+        if(p>=100){ clearInterval(this.prevT); return {prevPct:100,prevReady:true,prevPos:50}; }
+        return {prevPct:p};
+      });
+    },320);
+  }
+  cornerDown(i,e){
+    e.preventDefault();
+    const move=(ev)=>{
+      const el=this.adjEl; if(!el) return;
+      const r=el.getBoundingClientRect();
+      const x=Math.min(97,Math.max(3,(ev.clientX-r.left)/r.width*100));
+      const y=Math.min(97,Math.max(3,(ev.clientY-r.top)/r.height*100));
+      const cs=this.state.corners.slice(); cs[i]={x,y};
+      this.setState({corners:cs,adjusted:true});
+    };
+    const up=()=>{ document.removeEventListener('pointermove',move); document.removeEventListener('pointerup',up); };
+    document.addEventListener('pointermove',move);
+    document.addEventListener('pointerup',up);
+  }
+
+  /* --- Nomes de classe dependentes do estado (ver assets/css/) --- */
+  chipCls(active){ return active ? 'chip chip--on' : 'chip'; }
+  matChipCls(active){ return active ? 'mat-chip mat-chip--on' : 'mat-chip'; }
+
+  waLink(text){
+    const num=(this.props.whatsapp??'351912345678').replace(/\D/g,'');
+    return 'https://wa.me/'+num+'?text='+encodeURIComponent(text);
+  }
+  renderVals(){
+    const s=this.state;
+    const credits=this.props.credits??3;
+    const cat=c=>this.CATS.find(x=>x.id===c)||this.CATS[0];
+    const decorate=p=>({...p,catName:cat(p.cat).name,meta:p.area+' m² · '+p.days+' dias',fromPrice:this.fmt(p.min),
+      areaText:p.area+' m²',daysText:p.days+' dias úteis',rangeText:this.fmt(p.min)+' – '+this.fmt(p.max),
+      open:()=>this.nav({screen:'detail',projectId:p.id})});
+    const proj=decorate(this.PROJECTS.find(p=>p.id===s.projectId)||this.PROJECTS[0]);
+    let list=this.PROJECTS.filter(p=>s.catFilter==='all'||p.cat===s.catFilter);
+    if(s.areaFilter==='s')list=list.filter(p=>p.area<=10);
+    if(s.areaFilter==='m')list=list.filter(p=>p.area>10&&p.area<=20);
+    if(s.areaFilter==='l')list=list.filter(p=>p.area>20);
+    const stepIdx={service:0,lead:1,measure:2,manual:2,photoIntro:2,adjust:2,processing:2,measureResult:2,mods:3,result:4}[s.step]??0;
+    const progLabels=['Serviço','Registo','Medidas','Detalhes','Resultado'];
+    const q=this.quoteRange();
+    const matSel=this.MATS.find(m=>m.id===s.material)||this.MATS[0];
+    const svcSel=this.SERVICES.find(x=>x.id===s.service);
+    const area=this.areaVal();
+    const areaTxt=(Math.round(area*10)/10).toFixed(1).replace('.',',');
+    const rangeTxt=this.fmt(q.min)+' – '+this.fmt(q.max);
+    const waMsg='Olá! Sou '+(s.leadName||'…')+'. Orçamento Clever Reform:\n· Serviço: '+(svcSel?svcSel.name:'—')+' — '+matSel.name+'\n· Área: ≈ '+areaTxt+' m²\n· Intervalo estimado: '+rangeTxt+'\nGostava de agendar a visita técnica.';
+    const w=Math.min(6,Math.max(1,this.parse(s.mW)||4)), h=Math.min(4,Math.max(1,this.parse(s.mH)||3));
+    // Escala do diagrama: 52 px/m no desktop, reduzida o suficiente para que a
+    // caixa nunca ultrapasse ~190 × 160 px e caiba num ecrã de 360 px.
+    const diagScale=Math.min(52,190/w,160/h);
+    return {
+      goHome:()=>this.nav({screen:'home'}),
+      goCatalogAll:()=>this.nav({screen:'catalog',catFilter:'all',areaFilter:'all'}),
+      startQuote:()=>this.nav({screen:'wizard',step:'service',service:null,measureMode:null,mods:{teto:false,iso:false,altura:false},led:0}),
+      isHome:s.screen==='home', isCatalog:s.screen==='catalog', isDetail:s.screen==='detail',
+      isWizard:s.screen==='wizard', isPreview:s.screen==='preview',
+      showFooter:['home','catalog','detail'].includes(s.screen),
+      cats:this.CATS.map(c=>({...c,count:this.PROJECTS.filter(p=>p.cat===c.id).length,
+        onClick:()=>this.nav({screen:'catalog',catFilter:c.id,areaFilter:'all'})})),
+      featured:this.PROJECTS.slice(0,4).map(decorate),
+      resultCount:list.length,
+      catChips:[{id:'all',label:'Todos'},...this.CATS.map(c=>({id:c.id,label:c.name}))].map(c=>({
+        label:c.label,cls:this.chipCls(s.catFilter===c.id),onClick:()=>this.setState({catFilter:c.id})})),
+      areaChips:[{id:'all',label:'Todas'},{id:'s',label:'Até 10 m²'},{id:'m',label:'10–20 m²'},{id:'l',label:'20+ m²'}].map(c=>({
+        label:c.label,cls:this.chipCls(s.areaFilter===c.id),onClick:()=>this.setState({areaFilter:c.id})})),
+      catalogItems:list.map(decorate),
+      proj, projMats:proj.mats, projThumbs:['foto 2','foto 3','processo','detalhe'],
+      related:this.PROJECTS.filter(p=>p.cat===proj.cat&&p.id!==proj.id).slice(0,3).map(decorate),
+      fromProject:()=>this.nav({screen:'wizard',service:proj.svc,material:proj.mat,
+        mods:{teto:proj.svc==='tetofalso',iso:false,altura:false},led:proj.cat==='iluminacao'?6:0,
+        step:this.afterLeadStep()==='lead'?'lead':'measure'}),
+      waProjHref:this.waLink('Olá! Vi o projeto «'+proj.title+'» no site da Clever Reform e gostava de saber mais.'),
+      waHomeHref:this.waLink('Olá! Vim do site da Clever Reform.'),
+
+      /* Comparador da ficha de projeto — só a posição vai em linha. */
+      baPos:s.baPos, baInput:e=>this.setState({baPos:+e.target.value}),
+      baClip:{clipPath:'inset(0 '+(100-s.baPos)+'% 0 0)'},
+      baLine:{left:s.baPos+'%'},
+      baHandle:{left:s.baPos+'%'},
+
+      progItems:progLabels.map((label,i)=>({label,num:i<stepIdx?'✓':String(i+1),
+        dotCls:'prog__dot'+(i<stepIdx?' prog__dot--done':i===stepIdx?' prog__dot--now':''),
+        labCls:'prog__label'+(i===stepIdx?' prog__label--now':''),
+        lineCls:'prog__line'+(i===0?' prog__line--first':i<=stepIdx?' prog__line--done':'')})),
+      stepService:s.step==='service', stepLead:s.step==='lead', stepMeasure:s.step==='measure',
+      stepManual:s.step==='manual', stepPhotoIntro:s.step==='photoIntro', stepAdjust:s.step==='adjust',
+      stepProcessing:s.step==='processing', stepMeasureResult:s.step==='measureResult',
+      stepMods:s.step==='mods', stepResult:s.step==='result',
+      svcCards:this.SERVICES.map(x=>({...x,onClick:()=>this.setState({service:x.id}),
+        cls:'svc-card'+(s.service===x.id?' svc-card--on':''),
+        checkCls:'svc-card__check'+(s.service===x.id?' svc-card__check--on':'')})),
+      matChips:this.MATS.map(m=>({name:m.name,onClick:()=>this.setState({material:m.id}),
+        cls:this.matChipCls(s.material===m.id), sw:{background:m.c}})),
+      contService:()=>{ if(s.service) this.nav({step:this.afterLeadStep()}); },
+      contServiceCls:'btn '+(s.service?'btn--gold':'btn--gold-off'),
+      creditsText:String(credits),
+      leadName:s.leadName,leadEmail:s.leadEmail,leadPhone:s.leadPhone,leadCity:s.leadCity,
+      onLeadName:e=>this.setState({leadName:e.target.value}),
+      onLeadEmail:e=>this.setState({leadEmail:e.target.value}),
+      onLeadPhone:e=>this.setState({leadPhone:e.target.value}),
+      onLeadCity:e=>this.setState({leadCity:e.target.value}),
+      leadHintShow:s.leadTried&&!(s.leadName.trim()&&s.leadPhone.trim().length>=9&&s.leadEmail.includes('@')),
+      contLead:()=>{ const ok=s.leadName.trim()&&s.leadPhone.trim().length>=9&&s.leadEmail.includes('@');
+        if(ok) this.nav({registered:true,step:'measure',leadTried:false}); else this.setState({leadTried:true}); },
+      backToService:()=>this.nav({step:'service'}),
+      pickManual:()=>this.nav({step:'manual',measureMode:'manual'}),
+      pickPhoto:()=>this.nav({step:'photoIntro'}),
+      backToMeasure:()=>this.nav({step:'measure'}),
+      mW:s.mW,mH:s.mH,
+      onW:e=>this.setState({mW:e.target.value}),
+      onH:e=>this.setState({mH:e.target.value}),
+      manualAreaText:'≈ '+areaTxt+' m²',
+      diagWLabel:s.mW+' m', diagHLabel:s.mH+' m',
+      diagStyle:{width:Math.round(w*diagScale)+'px',height:Math.round(h*diagScale)+'px'},
+      contManual:()=>this.nav({step:'mods',measureMode:'manual'}),
+      exampleOpen:s.exampleOpen, exLabel:s.exampleOpen?'Ocultar exemplo':'Ver exemplo',
+      toggleExample:()=>this.setState({exampleOpen:!s.exampleOpen}),
+      fakeDownload:e=>{e.preventDefault();},
+      openCamera:()=>this.nav({step:'adjust',corners:[{x:36,y:40},{x:52,y:39},{x:53,y:55},{x:35,y:56}],adjusted:false}),
+      adjRef:el=>{this.adjEl=el;},
+      polyPoints:s.corners.map(c=>c.x.toFixed(1)+','+c.y.toFixed(1)).join(' '),
+      cornerItems:s.corners.map((c,i)=>({down:e=>this.cornerDown(i,e),
+        style:{left:c.x+'%',top:c.y+'%'}})),
+      adjBadgeCls:'adjust__badge'+(s.adjusted?' adjust__badge--on':''),
+      adjBadgeText:s.adjusted?'CANTOS AJUSTADOS':'DETETADO AUTOMATICAMENTE',
+      retake:()=>this.nav({step:'photoIntro'}),
+      confirmCorners:()=>this.startProcessing(),
+      procMsg:this.PROC_MSGS[s.procIdx],
+      contToMods:()=>this.nav({step:'mods'}),
+      modItems:[
+        {k:'teto',name:'Teto falso incluído',sub:'Estrutura e placa de gesso no teto',tag:'+15%'},
+        {k:'iso',name:'Isolamento acústico',sub:'Lã mineral na estrutura',tag:'+120 €'},
+        {k:'altura',name:'Pé-direito acima de 3 m',sub:'Andaime e tempo extra de montagem',tag:'+10%'}
+      ].map(m=>({...m,onClick:()=>this.setState(st=>({mods:{...st.mods,[m.k]:!st.mods[m.k]}})),
+        switchCls:'switch'+(s.mods[m.k]?' switch--on':'')})),
+      ledCount:String(s.led),
+      ledMinus:()=>this.setState(st=>({led:Math.max(0,st.led-1)})),
+      ledPlus:()=>this.setState(st=>({led:Math.min(20,st.led+1)})),
+      liveRangeText:rangeTxt,
+      contMods:()=>this.nav({step:'result',quotesUsed:Math.min(credits,s.quotesUsed+1)}),
+      resultRange:rangeTxt,
+      resultMeta:(svcSel?svcSel.name:'Serviço')+' · '+matSel.name+' · ≈ '+areaTxt+' m²'+(s.measureMode==='photo'?' (medido por foto)':''),
+      quoteCounterText:'ORÇAMENTO '+Math.max(1,s.quotesUsed)+' DE '+credits,
+      previewLeftText:Math.max(0,credits-s.prevUsed)+' de '+credits+' simulações disponíveis',
+      goPreview:()=>{ if(credits-s.prevUsed>0) this.startPreview(); },
+      waHref:this.waLink(waMsg),
+      restart:()=>this.nav({step:'service',service:null,measureMode:null,mods:{teto:false,iso:false,altura:false},led:0}),
+
+      /* Simulação IA */
+      prevLoading:!s.prevReady, prevReady:s.prevReady,
+      prevPctText:Math.round(s.prevPct)+'%',
+      prevBar:{width:s.prevPct+'%'},
+      prevMatName:'em '+matSel.name.toLowerCase(),
+      prevPos:s.prevPos, prevInput:e=>this.setState({prevPos:+e.target.value}),
+      prevClip:{clipPath:'inset(0 '+(100-s.prevPos)+'% 0 0)'},
+      prevLine:{left:s.prevPos+'%'},
+      prevHandle:{left:s.prevPos+'%'},
+      prevMats:this.MATS.map(m=>({name:m.name,
+        onClick:()=>{ if(m.id!==s.material&&credits-s.prevUsed>0){ this.setState({material:m.id}); this.startPreview(); } },
+        cls:this.matChipCls(s.material===m.id), sw:{background:m.c}})),
+      backToResult:()=>this.nav({screen:'wizard',step:'result'})
+    };
+  }
+}
+</script>
+</body>
+</html>

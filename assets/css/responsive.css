@@ -1,0 +1,473 @@
+/* ============================================================================
+   CLEVER REFORM · responsive.css
+   ----------------------------------------------------------------------------
+   TODAS las media queries del proyecto viven aquí, y solo aquí. Este archivo
+   se carga el último: sus reglas ganan a las de base/layout/components/pages
+   sin necesidad de !important.
+
+   Puntos de corte (enfoque desktop-first, de mayor a menor):
+       ≤ 1024px  tableta y móvil apaisado  → rejillas de 2+ columnas a 1
+       ≤  760px  móvil                     → layout vertical completo
+       ≤  400px  móvil pequeño             → ajuste fino de tipografía
+       hover:none                          → objetivos táctiles
+   ========================================================================== */
+
+
+/* ============================================================================
+   ≤ 1024px · TABLETA
+   ========================================================================== */
+@media (max-width: 1024px) {
+
+  :root { --pad-x: 20px; }
+
+  /* --- Portada --- */
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 60px var(--pad-x) 68px;
+  }
+
+  .hero__title { font-size: 46px; }
+  .hero__lead { max-width: 620px; }
+  .ba--hero { height: 320px; }
+
+  /* --- Ficha de proyecto --- */
+  .detail__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .ba--detail { height: 380px; }
+
+  /* --- Simulación --- */
+  .ba--sim { height: 400px; }
+
+  /* --- Pie: la marca ocupa toda la fila superior --- */
+  .site-footer__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .site-footer__brand { grid-column: 1 / -1; }
+  .site-footer__about { max-width: 520px; }
+}
+
+
+/* ============================================================================
+   ≤ 760px · MÓVIL
+   ========================================================================== */
+@media (max-width: 760px) {
+
+  :root { --pad-x: 18px; }
+
+  /* --------------------------------------------------------------------------
+     Cabecera — dos filas: [marca · botón] / [navegación a ancho completo]
+     -------------------------------------------------------------------- */
+  .site-header__inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 10px;
+    row-gap: 10px;
+    column-gap: 12px;
+  }
+
+  .brand__mark { width: 36px; height: 36px; }
+
+  .brand__name {
+    font-size: 13px;
+    letter-spacing: .18em;
+  }
+
+  .site-header__cta {
+    margin-left: auto;
+    padding: 10px 14px;
+    font-size: 11px;
+    letter-spacing: .06em;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    gap: 0;
+    padding-top: 9px;
+    border-top: 1px solid var(--line-gold);
+  }
+
+  .site-nav__link {
+    flex: 1;
+    text-align: center;
+    padding: 3px 0;
+    font-size: 11.5px;
+  }
+
+  /* --------------------------------------------------------------------------
+     Tipografía y ritmo vertical
+     -------------------------------------------------------------------- */
+  .title-xl { font-size: 32px; }
+  .title-lg { font-size: 28px; }
+  .title-md { font-size: 26px; }
+  .title-sm { font-size: 26px; }
+  .title-xs { font-size: 24px; }
+
+  .section {
+    padding: 48px var(--pad-x) 16px;
+  }
+
+  .section--first { padding-top: 52px; }
+  .section--last { padding-bottom: 52px; }
+
+  .section__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  /* --------------------------------------------------------------------------
+     Botones — a ancho completo en las pilas de acción
+     -------------------------------------------------------------------- */
+  .btn { padding: 14px 20px; font-size: 12.5px; }
+  .btn--sm { padding: 10px 16px; font-size: 11.5px; }
+  .btn--lg { padding: 15px 22px; }
+  .btn--outline { padding: 12px 18px; font-size: 12px; }
+  .btn--block { padding: 16px; font-size: 13.5px; }
+  .btn--block-sm { padding: 14px; }
+
+  /* --------------------------------------------------------------------------
+     Portada
+     -------------------------------------------------------------------- */
+  .hero__inner {
+    padding: 40px var(--pad-x) 48px;
+    gap: 28px;
+  }
+
+  .hero__eyebrow {
+    font-size: 10px;
+    letter-spacing: .2em;
+    margin-bottom: 14px;
+  }
+
+  .hero__title { font-size: 34px; margin-bottom: 16px; }
+  .hero__lead { font-size: 14.5px; margin-bottom: 26px; }
+
+  .hero__actions { gap: 10px; }
+  .hero__actions .btn { width: 100%; }
+
+  .hero__points {
+    gap: 6px 12px;
+    margin-top: 26px;
+    font-size: 11px;
+  }
+
+  .ba--hero { height: 220px; }
+
+  .grid-fit,
+  .grid-tiles,
+  .grid-tiles--wide,
+  .how-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .cat-card { padding: 22px 20px; }
+  .how-card { padding: 24px 20px; }
+  .tile__photo { height: 190px; }
+  .tile__photo--tall { height: 190px; }
+  .tile__photo--short { height: 160px; }
+  .tile__title--even { min-height: 0; }
+
+  .band__inner {
+    padding: 44px var(--pad-x);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .band__title { font-size: 26px; }
+  .band__inner .btn { width: 100%; }
+
+  /* --------------------------------------------------------------------------
+     Catálogo
+     -------------------------------------------------------------------- */
+  .catalog { padding: 32px var(--pad-x) 56px; }
+  .catalog__title { font-size: 32px; }
+  .catalog__lead { margin-bottom: 22px; }
+
+  .chip { padding: 8px 14px; font-size: 12px; }
+  .mat-chip { padding: 9px 13px; font-size: 12px; }
+  .filters { margin-bottom: 12px; }
+  .filters--last { margin-bottom: 24px; }
+
+  /* --------------------------------------------------------------------------
+     Ficha de proyecto
+     -------------------------------------------------------------------- */
+  .detail { padding: 24px var(--pad-x) 56px; }
+  .detail__grid { margin-top: 18px; gap: 26px; }
+  .detail__title { font-size: 28px; }
+  .detail__desc { font-size: 13.5px; }
+  .detail__thumb { height: 56px; }
+  .detail__related { margin-top: 44px; }
+  .detail__related-title { font-size: 24px; }
+
+  .ba--detail { height: 230px; }
+
+  /* Las fichas técnicas pasan de 3 columnas a filas etiqueta / valor. */
+  .spec-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .spec {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .spec__label { margin-bottom: 0; }
+  .spec__value { font-size: 15px; }
+
+  .cta-dark { padding: 20px; }
+
+  /* --------------------------------------------------------------------------
+     Comparador antes / después — controles más compactos
+     -------------------------------------------------------------------- */
+  .ba__handle { width: 34px; height: 34px; font-size: 14px; }
+
+  .ba__tag {
+    top: 10px;
+    font-size: 9px;
+    padding: 4px 8px;
+    letter-spacing: .1em;
+  }
+
+  .ba__tag--left { left: 10px; }
+  .ba__tag--right { right: 10px; }
+
+  .ba__hint {
+    bottom: 10px;
+    font-size: 9.5px;
+    padding: 4px 10px;
+  }
+
+  .ba__mark {
+    bottom: 10px;
+    right: 10px;
+    font-size: 9px;
+    letter-spacing: .14em;
+  }
+
+  .stub__label { font-size: 10px; }
+
+  /* Já não cabem duas etiquetas centradas: cada uma ancora no seu lado, por
+     baixo do cursor de arrasto, e o recorte corta-as de forma natural. */
+  .ba--detail .stub__label {
+    position: absolute;
+    bottom: 44px;
+    max-width: 70%;
+    transform: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ba--detail .stub__label--shift-r { right: 10px; }
+  .ba--detail .stub__label--shift-l { left: 10px; }
+
+  /* --------------------------------------------------------------------------
+     Wizard de presupuesto
+     -------------------------------------------------------------------- */
+  .wizard { padding: 28px var(--pad-x) 64px; }
+  .wizard__eyebrow { margin-bottom: 18px; }
+
+  .prog { margin-bottom: 28px; }
+  .prog__dot { width: 26px; height: 26px; font-size: 11px; }
+  .prog__line { top: 13px; }
+
+  .prog__label {
+    margin-top: 6px;
+    font-size: 9px;
+    letter-spacing: .01em;
+  }
+
+  .step-title,
+  .step-title--sm { font-size: 26px; }
+
+  .step-lede { font-size: 13px; }
+
+  .panel,
+  .panel--lg { padding: 20px; }
+
+  .panel--center { padding: 48px 20px; }
+
+  /* Todas las rejillas de dos columnas del wizard pasan a una. */
+  .svc-grid,
+  .pick-grid,
+  .example-grid,
+  .field-grid { grid-template-columns: 1fr; }
+
+  .svc-card { padding: 18px 18px; }
+  .pick-card { padding: 24px 20px; }
+  .pick-card__badge { right: 14px; }
+
+  .measure-grid {
+    max-width: 100%;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .diagram { padding: 18px 12px; margin-bottom: 22px; }
+  .diagram__area { font-size: 19px; }
+  .diagram__cap { font-size: 9.5px; }
+
+  .howto { padding: 16px; gap: 12px; }
+  .howto__num { width: 28px; height: 28px; font-size: 12px; }
+  .example__shot { height: 120px; }
+
+  .photo-actions { gap: 10px; }
+  .photo-actions .btn { width: 100%; }
+
+  .adjust__note,
+  .adjust__badge { font-size: 9px; padding: 4px 8px; }
+
+  /* A nota desce para o canto inferior: em cima chocava com o distintivo. */
+  .adjust__note { top: auto; bottom: 10px; }
+
+  .adjust__legend {
+    align-items: flex-start;
+    font-size: 12px;
+  }
+
+  .adjust__legend-dot { margin-top: 3px; }
+
+  /* El objetivo de arrastre crece para el dedo. */
+  .corner { width: 34px; height: 34px; }
+
+  .measured__value { font-size: 38px; }
+  .measured__num { gap: 10px; }
+
+  /* Extras: nombre en una fila, precio + control en la siguiente. */
+  .mod-row {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 16px;
+  }
+
+  .mod-row__body { flex: 1 1 100%; }
+  .mod-row .switch,
+  .mod-row .counter { margin-left: auto; }
+
+  .live-range {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 16px 18px;
+  }
+
+  .live-range__value { font-size: 24px; }
+
+  .quote { padding: 30px 20px; }
+  .quote__value { font-size: 38px; }
+  .quote__meta { font-size: 12.5px; }
+  .quote__counters { justify-content: flex-start; }
+
+  /* A ação principal fica em cima e a largura toda, ao alcance do polegar;
+     «voltar» passa para baixo, centrado. Sem isto, ao quebrar linha o
+     space-between deixa de ter efeito e tudo encosta à esquerda. */
+  .step-nav {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .step-nav .btn { width: 100%; }
+  .step-nav .link-quiet { text-align: center; }
+  .row-end .btn { width: 100%; }
+
+  /* --------------------------------------------------------------------------
+     Simulación IA
+     -------------------------------------------------------------------- */
+  .sim { padding: 28px var(--pad-x) 64px; }
+  .sim__title { font-size: 26px; margin-bottom: 22px; }
+  .sim__loading-title { font-size: 20px; }
+  .ba--sim { height: 260px; }
+
+  .sim__toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 16px 0 22px;
+  }
+
+  .room__caption { bottom: 12%; left: 6%; font-size: 9px; }
+
+  /* --------------------------------------------------------------------------
+     Pie
+     -------------------------------------------------------------------- */
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 36px var(--pad-x) 28px;
+  }
+
+  .site-footer__about { max-width: none; }
+
+  .site-footer__legal-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px var(--pad-x);
+    text-align: center;
+  }
+}
+
+
+/* ============================================================================
+   ≤ 400px · MÓVIL PEQUEÑO
+   ========================================================================== */
+@media (max-width: 400px) {
+
+  :root { --pad-x: 14px; }
+
+  .brand__name { font-size: 12px; letter-spacing: .14em; }
+  .site-header__cta { padding: 9px 12px; font-size: 10.5px; }
+
+  .hero__title { font-size: 29px; }
+  .hero__lead { font-size: 14px; }
+
+  .catalog__title { font-size: 28px; }
+  .detail__title { font-size: 25px; }
+  .step-title,
+  .step-title--sm { font-size: 23px; }
+
+  .quote__value,
+  .measured__value { font-size: 32px; }
+
+  .prog__label { font-size: 8.5px; }
+  .prog__dot { width: 24px; height: 24px; font-size: 10.5px; }
+  .prog__line { top: 12px; }
+
+  .diagram { padding: 14px 8px; }
+  .counter { gap: 10px; }
+  .counter__btn { width: 32px; height: 32px; }
+
+  .info-chip { font-size: 11.5px; padding: 7px 12px; }
+}
+
+
+/* ============================================================================
+   DISPOSITIVOS TÁCTILES
+   ========================================================================== */
+@media (hover: none) {
+
+  /* Sin cursor no hay «hover»: los desplazamientos solo provocan saltos. */
+  .tile:hover,
+  .cat-card:hover { transform: none; }
+
+  /* Área mínima de toque en enlaces de texto. */
+  .link-quiet,
+  .link-gold { padding-block: 10px; }
+}
